@@ -1,39 +1,59 @@
-###'''Creat a predictive model using GRADIENT BOOSTING to forecast housing pricess based on various
-### Features such as square footage , numbner of bedrooms, number of bathroom and location.'''
-import pandas as pd
-from sklearn.model_selection import train_test_split
-from sklearn.ensemble import GradientBoostingRegressor
-from sklearn.metrics import mean_squared_error
-data={'Square_Footage':[1500,2000,1200,1800,1350],
-      'NUmber_Bed_rooms':[3,4,3,3,2],'Bathrooms':[2.5,3,1.5,5,2],
-      'Location':['rural','city','urban','city','rural'],
-      'Pricess':[100000,150000,164000,500000,350000]}
-df= pd.DataFrame(data)
-# print(df)
-df = pd.get_dummies(df,columns=['Location'])
-x= df.drop('Pricess',axis=1)
-y= df['Pricess']
-x_train,x_test,y_train,y_test= train_test_split(x,y,test_size=0.2,random_state=42)
-model= GradientBoostingRegressor()
-model.fit(x_train,y_train)
-y_pred= model.predict(x_test)
-print(y_pred)
-mse = mean_squared_error(y_test,y_pred)
-print(mse)
-print('Enter the Detils for house prediction: ')
-sq_foot = float(input('Square footage: '))
-bedroom= int(input(' NO. of bedroom: '))
-Bathroom = float(input('No. of bathroom: '))
-Location= input('location rural/city/urban (0/1/2): ')
-input_location = [0,0,0]
-if Location == 'rural':
-    input_location[0]=1
-elif Location=='city':
-    input_location[1]=1
-elif Location=='urban':
-    input_location[2]=1
-user_input= pd.DataFrame({'Square_Footage':[sq_foot],
-      'NUmber_Bed_rooms':[bedroom],'Bathrooms':[Bathroom],
-      'Location_city':[input_location[1]],'Location_rural':[input_location[0]],'Location_urban':[input_location[2]]})
-predicted_price=model.predict(user_input)
-print(f'Your House price is: {predicted_price[0]}')
+<div align="center">
+  <h1>🏠 Housing Price Predictor (Gradient Boosting Regressor)</h1>
+  <p>A supervised Machine Learning regression model built with <b>Scikit-Learn</b> using <b>Gradient Boosting</b> to forecast house prices based on square footage, bedrooms, bathrooms, and location.</p>
+
+  <img src="https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white" />
+  <img src="https://img.shields.io/badge/Scikit--Learn-F7931E?style=for-the-badge&logo=scikit-learn&logoColor=white" />
+  <img src="https://img.shields.io/badge/Pandas-150458?style=for-the-badge&logo=pandas&logoColor=white" />
+  <img src="https://img.shields.io/badge/Algorithm-Gradient_Boosting-10B981?style=for-the-badge" />
+</div>
+
+---
+
+## 🎯 Problem Statement
+
+Build a predictive regression model using **Gradient Boosting** to estimate housing prices based on key property features:
+- **Square Footage**
+- **Number of Bedrooms**
+- **Number of Bathrooms**
+- **Location** (`rural`, `city`, `urban`)
+
+---
+
+## ⚙️ How It Works
+
+1. **Data Preparation & One-Hot Encoding:** Loads property records into a Pandas DataFrame and converts the categorical `Location` column into numerical dummy variables (`Location_city`, `Location_rural`, `Location_urban`) using `pd.get_dummies`.
+2. **Train-Test Split:** Splits the dataset into 80% training and 20% testing sets (`random_state=42`).
+3. **Model Training & Evaluation:** Trains a `GradientBoostingRegressor` and evaluates prediction error using **Mean Squared Error (MSE)**.
+4. **Interactive Price Prediction:** Takes custom house details from the user via terminal input, encodes the location, and outputs the predicted house price.
+
+---
+
+## 🛠️ Tech Stack
+
+- **Language:** Python 3
+- **Libraries:** `pandas`, `scikit-learn` (`GradientBoostingRegressor`, `train_test_split`, `mean_squared_error`)
+
+---
+
+## 🚀 Installation & Usage
+
+```bash
+git clone [https://github.com/KiafAhmadKhan/housing-pricess-based-on-various-Features.git](https://github.com/KiafAhmadKhan/housing-pricess-based-on-various-Features.git)
+cd housing-pricess-based-on-various-Features
+pip install pandas scikit-learn
+python main.py
+
+(Replace main.py with your actual .py filename.)
+
+Example Input
+Plaintext
+Enter the Detils for house prediction:
+Square footage: 1800
+NO. of bedroom: 3
+No. of bathroom: 2.5
+location rural/city/urban (0/1/2): city
+👨‍💻 Author
+Kaif Ahmad Khan
+
+
